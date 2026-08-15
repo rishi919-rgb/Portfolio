@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FaJava, FaReact, FaHtml5, FaCss3Alt, FaJs, FaGitAlt, FaNodeJs, FaFigma } from 'react-icons/fa';
-import { SiCplusplus, SiC, SiMongodb, SiExpress, SiNetlify, SiRedux, SiTailwindcss, SiPostman, SiVercel, SiRender } from 'react-icons/si';
+import { FaJava, FaReact, FaJs, FaGitAlt, FaNodeJs, FaFigma } from 'react-icons/fa';
+import { SiCplusplus, SiC, SiMongodb, SiExpress, SiNetlify, SiRedux, SiTailwindcss, SiPostman, SiVercel, SiRender, SiNextdotjs } from 'react-icons/si';
 
 const Skills = () => {
     // Main technical categories
@@ -10,11 +10,11 @@ const Skills = () => {
             title: "Frontend Development",
             skills: [
                 { name: "React", icon: <FaReact />, color: "#61dafb" },
+                { name: "React Native", icon: <FaReact />, color: "#61dafb" },
+                { name: "Next.js", icon: <SiNextdotjs />, color: "var(--text-main)" },
                 { name: "JavaScript", icon: <FaJs />, color: "#f7df1e" },
                 { name: "Redux", icon: <SiRedux />, color: "#764abc" },
                 { name: "Tailwind", icon: <SiTailwindcss />, color: "#38bdf8" },
-                { name: "HTML5", icon: <FaHtml5 />, color: "#e34f26" },
-                { name: "CSS3", icon: <FaCss3Alt />, color: "#1572b6" },
                 { name: "Figma", icon: <FaFigma />, color: "#F24E1E" }
             ]
         },
