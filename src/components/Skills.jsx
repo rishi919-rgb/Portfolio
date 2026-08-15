@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaJava, FaReact, FaJs, FaGitAlt, FaNodeJs, FaFigma } from 'react-icons/fa';
-import { SiCplusplus, SiC, SiMongodb, SiExpress, SiNetlify, SiRedux, SiTailwindcss, SiPostman, SiVercel, SiRender, SiNextdotjs } from 'react-icons/si';
+import { SiCplusplus, SiC, SiMongodb, SiExpress, SiNetlify, SiRedux, SiTailwindcss, SiPostman, SiVercel, SiRender, SiNextdotjs, SiExpo } from 'react-icons/si';
 
 const Skills = () => {
     // Main technical categories
@@ -31,6 +31,7 @@ const Skills = () => {
             title: "DevOps & Deployment",
             skills: [
                 { name: "Git", icon: <FaGitAlt />, color: "#f05032" },
+                { name: "Expo Go", icon: <SiExpo />, color: "var(--text-main)" },
                 { name: "Vercel", icon: <SiVercel />, color: "var(--text-main)" },
                 { name: "Render", icon: <SiRender />, color: "var(--text-main)" },
                 { name: "Netlify", icon: <SiNetlify />, color: "#00C7B7" }
