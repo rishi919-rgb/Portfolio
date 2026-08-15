@@ -18,17 +18,23 @@ import pdf5 from '../assets/Images/certificates/80252b2d-6bf3-4167-9458-6185ef86
 import pdf6 from '../assets/Images/certificates/8cb4bd7b-e776-474a-93f5-4c86d5a5fc58.pdf';
 import pdf7 from '../assets/Images/certificates/b289b404-6281-40e8-970f-08c576371ad1.pdf';
 import pdf8 from '../assets/Images/certificates/b8686d9a-a9d6-42a4-a1af-37a49e11331c.pdf';
+import researchPaperCert from '../assets/Images/certificates/Certificate-58.pdf';
+import biothonIndCert from '../assets/Images/certificates/Rishikesh_Singh.jpg';
+import biothonTeamCert from '../assets/Images/certificates/TM_GPKBPY_PseudoCode.jpg';
 
 const Certificates = () => {
     const [selectedCert, setSelectedCert] = useState(null);
-    const [visibleCount, setVisibleCount] = useState(8);
+    const [visibleCount, setVisibleCount] = useState(window.innerWidth <= 768 ? 4 : 8);
 
     const credentialList = [
+        { id: 'pdf-9', file: researchPaperCert, type: "pdf", title: "Research Paper Acceptance", event: "NyayaSetu Platform", issuer: "Research Paper Submission", category: "Accepted" },
         { id: 'img-1', file: cert1, type: "image", title: "Appian AI Application Challenge", event: "Shaastra 2026", issuer: "IIT Madras", category: "Participation" },
         { id: 'img-2', file: cert2, type: "image", title: "Pulse Quest", event: "Elan & nVision 2026", issuer: "IIT Hyderabad", category: "Appreciation" },
         { id: 'img-3', file: cert3, type: "image", title: "Code Clash", event: "Elan & nVision 2026", issuer: "IIT Hyderabad", category: "Appreciation" },
         { id: 'img-4', file: cert4, type: "image", title: "Synapse: NeuroTech Challenge", event: "Parsec 6.0", issuer: "IIT Dharwad", category: "Participation" },
         { id: 'img-5', file: cert5, type: "image", title: "Synaptix Frontier AI Hack", event: "Shaastra 2026", issuer: "IIT Madras", category: "Participation" },
+        { id: 'biothon-ind', file: biothonIndCert, type: "image", title: "Biothon 2026 Round 2 Qualifier", event: "Biothon '26", issuer: "Marwadi University", category: "Finalist" },
+        { id: 'biothon-team', file: biothonTeamCert, type: "image", title: "Biothon 2026 Finalist Appreciation", event: "Biothon '26 (Team PseudoCode)", issuer: "Marwadi University", category: "Appreciation" },
         { id: 'pdf-1', file: pdf1, type: "pdf", title: "OpenCode 2025", event: "Opencode'25", issuer: "IIIT Allahabad", category: "Participation" },
         { id: 'pdf-2', file: pdf2, type: "pdf", title: "Policy Hackathon", event: "Policy Conclave'26", issuer: "IIT Kanpur", category: "Participation" },
         { id: 'pdf-3', file: pdf3, type: "pdf", title: "GameTrade Hackathon", event: "Phase 1 - Storyboard & Concept", issuer: "IIT Madras", category: "Participation" },

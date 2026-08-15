@@ -10,6 +10,7 @@ const navLinks = [
     { name: 'Certificates', href: '#certificates', id: 'certificates' },
     { name: 'Skills', href: '#skills', id: 'skills' },
     { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Research', href: '#research', id: 'research' },
     { name: 'Figma', href: '#figma-designs', id: 'figma-designs' },
     { name: 'Hackathons', href: '#hackathons', id: 'hackathons' },
     { name: 'Achievements', href: '#achievements', id: 'achievements' },
@@ -63,9 +64,6 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
-    // Scroll spy based on viewport position rather than intersection threshold.
-    // This keeps long sections like Projects and edge-aligned sections like Hackathons
-    // highlighted reliably while the user scrolls.
     useEffect(() => {
         const updateActiveSection = () => {
             const scrollPosition = window.scrollY + 140;
@@ -114,14 +112,14 @@ const Navbar = () => {
                     boxShadow: '0 0 8px rgba(96, 165, 250, 0.5)',
                     transformOrigin: '0% 50%',
                     zIndex: 2000,
-                    scaleX: scaleX // Explicitly use scaleX mapped here
+                    scaleX: scaleX
                 }}
             />
 
             {/* --- DESKTOP NAVBAR (Hidden on Mobile via CSS) --- */}
             <div className="desktop-nav" style={{
                 position: 'fixed',
-                top: scrolled ? '15px' : '25px', // Slight movement on scroll
+                top: scrolled ? '15px' : '25px',
                 left: 0,
                 right: 0,
                 display: 'flex',
@@ -135,7 +133,7 @@ const Navbar = () => {
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.6, ease: "easeOut" }}
                     style={{
-                        background: scrolled ? 'var(--nav-glass)' : 'var(--nav-glass)', // Always use the theme variable, which handles opacity well
+                        background: 'var(--nav-glass)',
                         backdropFilter: 'blur(20px)',
                         WebkitBackdropFilter: 'blur(20px)',
                         border: '1px solid var(--nav-border)',
@@ -147,7 +145,7 @@ const Navbar = () => {
                         alignItems: 'center',
                         gap: '1.5rem',
                         transition: 'all 0.3s ease',
-                        opacity: scrolled ? 1 : 0.95 // Add a tiny bit of opacity difference if needed
+                        opacity: scrolled ? 1 : 0.95
                     }}
                 >
                     <ul style={{ display: 'flex', listStyle: 'none', gap: '2rem', margin: 0, padding: 0 }}>
@@ -178,7 +176,7 @@ const Navbar = () => {
                                                     left: '0',
                                                     right: '0',
                                                     height: '2px',
-                                                    background: 'var(--text-main)', // Use text main, stronger contrast
+                                                    background: 'var(--text-main)',
                                                     borderRadius: '2px'
                                                 }}
                                             />
@@ -213,33 +211,31 @@ const Navbar = () => {
                 left: '20px',
                 right: '20px',
                 zIndex: 1100,
-                display: 'none', // Shown via CSS media query
+                display: 'none',
                 justifyContent: 'space-between',
                 alignItems: 'center'
             }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                    <ThemeToggle />
+                <ThemeToggle />
 
-                    {/* Hamburger Button */}
-                    <button
-                        onClick={() => setIsOpen(true)}
-                        style={{
-                            background: 'var(--nav-glass)',
-                            border: '1px solid var(--nav-border)',
-                            color: 'var(--text-main)',
-                            fontSize: '1.2rem',
-                            padding: '0.8rem',
-                            borderRadius: '50%',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            backdropFilter: 'blur(10px)'
-                        }}
-                    >
-                        <FaBars />
-                    </button>
-                </div>
+                {/* Hamburger Button */}
+                <button
+                    onClick={() => setIsOpen(true)}
+                    style={{
+                        background: 'var(--nav-glass)',
+                        border: '1px solid var(--nav-border)',
+                        color: 'var(--text-main)',
+                        fontSize: '1.2rem',
+                        padding: '0.8rem',
+                        borderRadius: '50%',
+                        cursor: 'pointer',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        backdropFilter: 'blur(10px)'
+                    }}
+                >
+                    <FaBars />
+                </button>
             </div>
 
             {/* --- MOBILE MENU OVERLAY --- */}

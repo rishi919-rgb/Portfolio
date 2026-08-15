@@ -13,6 +13,27 @@ const stats = {
 const LeetCode = () => {
     return (
         <section id="leetcode" className="section-padding">
+            <style>{`
+                .leetcode-stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, 1fr);
+                    gap: 2rem;
+                    width: 100%;
+                    margin-top: 1rem;
+                }
+                @media (max-width: 768px) {
+                    .leetcode-stats-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 1.2rem;
+                    }
+                }
+                @media (max-width: 480px) {
+                    .leetcode-stats-grid {
+                        grid-template-columns: 1fr;
+                        gap: 1rem;
+                    }
+                }
+            `}</style>
             <div className="container-width">
                 <center><h2 className="section-title">Coding Proficiency</h2></center>
 
@@ -46,13 +67,7 @@ const LeetCode = () => {
                     </div>
 
                     {/* Stats Grid */}
-                    <div style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(4, 1fr)',
-                        gap: '2rem',
-                        width: '100%',
-                        marginTop: '1rem'
-                    }}>
+                    <div className="leetcode-stats-grid">
                         {/* Total */}
                         <div style={{ textAlign: 'center', padding: '1.5rem', background: 'var(--input-bg)', borderRadius: '16px' }}>
                             <div style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--text-main)' }}>{stats.totalSolved}</div>

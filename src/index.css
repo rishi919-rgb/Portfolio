@@ -284,3 +284,23 @@ h4 {
   background: #333;
   border-radius: 4px;
 }
+
+@media (max-width: 768px) {
+  .mobile-carousel {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 1.5rem !important;
+    padding: 1rem 1.25rem 2rem 1.25rem !important;
+    margin: 0 -1.25rem !important;
+    scrollbar-width: none !important;
+  }
+  .mobile-carousel::-webkit-scrollbar {
+    display: none !important;
+  }
+  .mobile-carousel-card {
+    flex: 0 0 85% !important;
+    scroll-snap-align: center !important;
+  }
+}

@@ -6,17 +6,26 @@ import { GitHubCalendar } from 'react-github-calendar';
 const CodeAndCommunity = () => {
     return (
         <section id="code-community" className="section-padding">
+            <style>{`
+                .code-community-grid {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    gap: 2rem;
+                    align-items: stretch;
+                    margin-bottom: 4rem;
+                }
+                @media (max-width: 992px) {
+                    .code-community-grid {
+                        grid-template-columns: 1fr;
+                        gap: 1.5rem;
+                    }
+                }
+            `}</style>
             <div className="container-width">
                 <center><h2 className="section-title">Code & Community</h2></center>
 
                 {/* --- PART 1: CODING PROFILE (LeetCode & GitHub) --- */}
-                <div className="grid-halves" style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '2rem',
-                    alignItems: 'stretch',
-                    marginBottom: '4rem'
-                }}>
+                <div className="code-community-grid">
                     {/* LeetCode Stats */}
                     <motion.div
                         className="glass-card"

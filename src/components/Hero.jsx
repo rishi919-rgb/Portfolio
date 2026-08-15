@@ -9,6 +9,45 @@ const Hero = () => {
 
     return (
         <>
+        <style>{`
+            .hero-actions {
+                display: flex;
+                gap: 1.2rem;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            .hero-divider {
+                width: 1px;
+                height: 30px;
+                background: var(--glass-border);
+                margin: 0 0.5rem;
+            }
+            .hero-social-icons {
+                display: flex;
+                gap: 1.5rem;
+                align-items: center;
+            }
+            @media (max-width: 576px) {
+                .hero-actions {
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 1.2rem;
+                    width: 100%;
+                }
+                .hero-divider {
+                    display: none;
+                }
+                .hero-social-icons {
+                    justify-content: center;
+                    width: 100%;
+                }
+                .hero-actions a.btn-primary {
+                    width: 100% !important;
+                    text-align: center;
+                    justify-content: center;
+                }
+            }
+        `}</style>
         <section id="hero" style={{
             minHeight: '100vh',
             display: 'flex',
@@ -82,7 +121,7 @@ const Hero = () => {
                         />
                     </h2>
 
-                    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <div className="hero-actions">
                         <a 
                             href="/Rishikesh_Singh_Resume.pdf" 
                             target="_blank" 
@@ -93,29 +132,31 @@ const Hero = () => {
                             <FaFileAlt /> View Resume
                         </a>
 
-                        <div style={{ width: '1px', height: '30px', background: 'var(--glass-border)', margin: '0 0.5rem' }}></div>
+                        <div className="hero-divider"></div>
 
-                        <a href="https://github.com/rishi919-rgb" target="_blank" rel="noreferrer"
-                            style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
-                            onMouseEnter={(e) => e.target.style.color = 'var(--text-main)'}
-                            onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
-                        >
-                            <FaGithub />
-                        </a>
-                        <a href="https://leetcode.com/u/rishi919/" target="_blank" rel="noreferrer"
-                            style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
-                            onMouseEnter={(e) => e.target.style.color = '#FFA116'}
-                            onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
-                        >
-                            <SiLeetcode />
-                        </a>
-                        <a href="https://youtube.com/@rishikesh919?si=pFxVoG8UK41t6pYE" target="_blank" rel="noreferrer"
-                            style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
-                            onMouseEnter={(e) => e.target.style.color = '#FF0000'}
-                            onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
-                        >
-                            <FaYoutube />
-                        </a>
+                        <div className="hero-social-icons">
+                            <a href="https://github.com/rishi919-rgb" target="_blank" rel="noreferrer"
+                                style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
+                                onMouseEnter={(e) => e.target.style.color = 'var(--text-main)'}
+                                onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
+                            >
+                                <FaGithub />
+                            </a>
+                            <a href="https://leetcode.com/u/rishi919/" target="_blank" rel="noreferrer"
+                                style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
+                                onMouseEnter={(e) => e.target.style.color = '#FFA116'}
+                                onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
+                            >
+                                <SiLeetcode />
+                            </a>
+                            <a href="https://youtube.com/@rishikesh919?si=pFxVoG8UK41t6pYE" target="_blank" rel="noreferrer"
+                                style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
+                                onMouseEnter={(e) => e.target.style.color = '#FF0000'}
+                                onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
+                            >
+                                <FaYoutube />
+                            </a>
+                        </div>
                     </div>
                 </motion.div>
 

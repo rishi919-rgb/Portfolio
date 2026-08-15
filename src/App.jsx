@@ -5,6 +5,7 @@ import About from './components/About';
 import Education from './components/Education';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Research from './components/Research';
 import CodeAndCommunity from './components/CodeAndCommunity'; // Merged Section
 import Contact from './components/Contact';
 import CustomCursor from './components/CustomCursor';
@@ -33,6 +34,7 @@ function AppContent() {
       <Certificates />
       <Skills />
       <Projects />
+      <Research />
       <FigmaDesigns />
       <Hackathons />
       <Achievements />

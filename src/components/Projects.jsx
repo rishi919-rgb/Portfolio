@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt, FaGamepad, FaLaptopCode, FaCogs, FaShieldAlt, FaChartBar, FaSearch, FaBrain, FaFilm, FaYoutube } from 'react-icons/fa';
-import { SiPostman } from 'react-icons/si';
 import WebClonesModal from './WebClonesModal';
+import { featuredProjects } from '../data/projectsData';
 
-// Project Screenshots
+// Screenshots - Games
 import shot1 from '../assets/Images/Screenshot 2026-02-08 142946.png'; // Disney
 import shot2 from '../assets/Images/Screenshot 2026-02-08 143012.png'; // Coffee
 import shot3 from '../assets/Images/Screenshot 2026-02-08 143026.png'; // Western
@@ -14,13 +14,6 @@ import shot5 from '../assets/Images/Screenshot 2026-02-08 143054.png'; // Yeti
 import shot6 from '../assets/Images/Screenshot 2026-02-08 143102.png'; // Santa Cruz
 import shot7 from '../assets/Images/Screenshot 2026-02-08 143135.png'; // Weather
 import shot8 from '../assets/Images/Screenshot 2026-02-08 143205.png'; // News
-import drishtiSS from '../assets/Images/drishti_ss.png';
-import truthstormSS from '../assets/Images/truthstorm_ss.png';
-import debateAISS from '../assets/Images/debate_ai_visual.png';
-import movieSS from '../assets/Images/movie_explorer_visual.png';
-import fasalrakshakSS from '../assets/Images/fasalrakshak_ss.png';
-
-// Screenshots - Games
 import shot9 from '../assets/Images/Screenshot 2026-02-08 143240.png';
 import shot10 from '../assets/Images/Screenshot 2026-02-08 143327.png';
 import shot11 from '../assets/Images/Screenshot 2026-02-08 143356.png';
@@ -30,106 +23,12 @@ import shot14 from '../assets/Images/Screenshot 2026-02-08 143453.png';
 import shot15 from '../assets/Images/Screenshot 2026-02-08 143510.png';
 import shot16 from '../assets/Images/Screenshot 2026-02-08 143522.png';
 
-// Technology Icons
-import { 
-    SiTensorflow, SiTypescript, SiMongodb, SiNodedotjs, 
-    SiExpress, SiTailwindcss, SiGooglecloud, SiPython, 
-    SiPytorch, SiOpenai, SiReact, SiVite, SiFramer
-} from 'react-icons/si';
-
 const TechBadge = ({ icon, text }) => (
     <span className="tech-badge">
         <span className="tech-icon">{icon}</span>
         {text}
     </span>
 );
-
-export const featuredProjects = [
-        {
-            id: "drishti",
-            title: "Drishti — The Third Eye",
-            tagline: "AI Visual Assistant for the Visually Impaired",
-            desc: "A production-grade, multi-modal AI system focusing on computer vision and LLMs. It turns any smartphone into an autonomous assistant that describes scenes, detects faces, and guides users with depth-aware obstacle warnings.",
-            features: ["Scene Interpretation", "Obstacle Detection", "Biometric Face Recognition", "Fuzzy Voice Control"],
-            tech: [
-                { icon: <SiTensorflow />, name: "TensorFlow.js" },
-                { icon: <SiGooglecloud />, name: "Gemini AI" },
-                { icon: <SiTypescript />, name: "TypeScript" },
-                { icon: <SiPython />, name: "YOLOv8" }
-            ],
-            repo: "https://github.com/rishi919-rgb/Drishti",
-            demo: "#",
-            img: drishtiSS,
-            size: "large",
-            accent: "var(--secondary)"
-        },
-        {
-            id: "fasalrakshak",
-            title: "FasalRakshak AI",
-            tagline: "Intelligent Agricultural Companion",
-            desc: "A next-generation companion built exclusively for farmers. Replaces scattered data and guesswork with real-time, localized, and actionable agricultural intelligence — powered by cutting-edge AI.",
-            features: ["Crop Pathology Engine", "Hyper-Local Weather", "Smart Soil Health Hub", "Multilingual Support"],
-            tech: [
-                { icon: <SiReact />, name: "React" },
-                { icon: <SiNodedotjs />, name: "Node.js" },
-                { icon: <SiMongodb />, name: "MongoDB" },
-                { icon: <SiGooglecloud />, name: "Gemini AI" }
-            ],
-            repo: "https://github.com/kamleshchandela/fasalrakshak",
-            demo: "#",
-            img: fasalrakshakSS,
-            size: "large",
-            accent: "#10b981"
-        },
-        {
-            id: "truthstorm",
-            title: "TruthStorm AI",
-            tagline: "Digital Forensics Platform",
-            desc: "Advanced investigation tool that exposes misinformation using multimodal AI. Verifies viral claims and images with real-time credibility scoring.",
-            features: ["Multimodal Scans", "Veracity Scoring", "Secure Audit Log"],
-            tech: [
-                { icon: <SiReact />, name: "React 19" },
-                { icon: <SiGooglecloud />, name: "Gemini 1.5" },
-                { icon: <SiMongodb />, name: "MongoDB" }
-            ],
-            repo: "https://github.com/rishi919-rgb/truthstorm",
-            demo: "https://truthstorm.netlify.app/",
-            img: truthstormSS,
-            size: "tall",
-            accent: "#ec4899"
-        },
-        {
-            id: "debate-ai",
-            title: "Debate-AI",
-            tagline: "AI Argument Coach",
-            desc: "Real-time AI opponent for improving logic and public speaking. Detects fallacies and scores rhetoric performance.",
-            features: ["Fallacy Detection", "Logic Scoring", "Real-time Metrics"],
-            tech: [
-                { icon: <SiOpenai />, name: "LLM Scoring" },
-                { icon: <SiFramer />, name: "Framer Motion" }
-            ],
-            repo: "https://github.com/rishi919-rgb/Debate-AI",
-            demo: "https://debate-ai-qs.netlify.app/",
-            img: debateAISS,
-            size: "wide",
-            accent: "#f59e0b"
-        },
-        {
-            id: "movie-explorer",
-            title: "Movie Explorer",
-            tagline: "Fluid Media Discovery",
-            desc: "High-performance search application with local persistence and streaming-grade UI aesthetics.",
-            features: ["OMDb Integration", "LocalStorage Sync", "Fluid UI"],
-            tech: [
-                { icon: <SiReact />, name: "React" },
-                { icon: <SiVite />, name: "Vite" }
-            ],
-            repo: "https://github.com/rishi919-rgb/Movie-Explorer",
-            demo: "#",
-            img: movieSS,
-            size: "standard",
-        }
-    ];
 
 const Projects = () => {
     const [isClonesModalOpen, setIsClonesModalOpen] = useState(false);
@@ -218,19 +117,10 @@ const Projects = () => {
                                         <TechBadge key={idx} icon={t.icon} text={t.name} />
                                     ))}
                                 </div>
-                                <div className="project-hero-links">
-                                    <Link to={`/project/${p.id}`} className="btn-primary" style={{ background: projectColor, border: 'none' }}>
-                                        Deep Dive
+                                <div className="project-hero-links" style={{ width: '100%', display: 'flex', gap: '0', marginTop: '1.5rem' }}>
+                                    <Link to={`/project/${p.id}`} className="btn-primary" style={{ background: projectColor, border: 'none', width: '100%', justifyContent: 'center', padding: '1.1rem 2rem', fontSize: '1rem', borderRadius: '12px' }}>
+                                        Explore Project Deep Dive →
                                     </Link>
-                                    <a href={p.repo} target="_blank" rel="noreferrer" className="project-icon-btn" title="GitHub Repository">
-                                        <FaGithub />
-                                    </a>
-                                    <a href="#" target="_blank" rel="noreferrer" className="project-icon-btn" title="YouTube Demo">
-                                        <FaYoutube color="#FF0000" />
-                                    </a>
-                                    <a href="#" target="_blank" rel="noreferrer" className="project-icon-btn" title="API Postman Docs">
-                                        <SiPostman color="#FF6C37" />
-                                    </a>
                                 </div>
                             </div>
                             <div className="project-hero-image">
@@ -244,6 +134,126 @@ const Projects = () => {
                         </motion.div>
                     ))}
 
+                    {/* DevMind */}
+                    {featuredProjects.filter(p => p.id === 'devmind').map(p => (
+                        <motion.div
+                            key={p.id}
+                            className="project-card"
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.4, delay: 0.15 }}
+                            whileHover={{ y: -8, borderColor: p.accent }}
+                            style={{ '--card-accent': p.accent }}
+                        >
+                            <div className="project-card-image">
+                                {p.img ? (
+                                    <img src={p.img} alt={p.title} />
+                                ) : (
+                                    <div style={{
+                                        width: '100%',
+                                        height: '100%',
+                                        background: `linear-gradient(135deg, ${p.accent}15 0%, ${p.accent}30 100%)`,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontSize: '3.5rem',
+                                        color: p.accent,
+                                        borderBottom: '1px solid rgba(255,255,255,0.05)'
+                                    }}>
+                                        {p.icon}
+                                    </div>
+                                )}
+                                <div className="card-image-overlay"></div>
+                                <FaCogs className="card-type-icon" style={{ color: p.accent }} />
+                            </div>
+                            <div className="project-card-body">
+                                <span className="project-card-category" style={{ color: p.accent }}>DevOps & AI</span>
+                                <h3 className="project-card-title">{p.title}</h3>
+                                <p className="project-card-desc">{p.desc}</p>
+                                <div className="project-card-footer">
+                                    <Link to={`/project/${p.id}`} className="card-button" style={{
+                                        width: '100%',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        display: 'flex',
+                                        color: '#0a0a0f',
+                                        background: p.accent || 'var(--primary)',
+                                        borderColor: p.accent || 'var(--primary)',
+                                        padding: '0.85rem 1.5rem',
+                                        borderRadius: '30px',
+                                        textDecoration: 'none',
+                                        fontWeight: '800',
+                                        fontSize: '0.9rem',
+                                        boxShadow: `0 8px 20px -6px ${p.accent}50`
+                                    }}>
+                                        Explore Deep Dive →
+                                    </Link>
+                                </div>
+                            </div>
+                        </motion.div>
+                    ))}
+
+                    {/* InterVue AI */}
+                    {featuredProjects.filter(p => p.id === 'intervue-ai').map(p => (
+                        <motion.div
+                            key={p.id}
+                            className="project-card"
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.4, delay: 0.2 }}
+                            whileHover={{ y: -8, borderColor: p.accent }}
+                            style={{ '--card-accent': p.accent }}
+                        >
+                            <div className="project-card-image">
+                                {p.img ? (
+                                    <img src={p.img} alt={p.title} />
+                                ) : (
+                                    <div style={{
+                                        width: '100%',
+                                        height: '100%',
+                                        background: `linear-gradient(135deg, ${p.accent}15 0%, ${p.accent}30 100%)`,
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        fontSize: '3.5rem',
+                                        color: p.accent,
+                                        borderBottom: '1px solid rgba(255,255,255,0.05)'
+                                    }}>
+                                        {p.icon}
+                                    </div>
+                                )}
+                                <div className="card-image-overlay"></div>
+                                <FaLaptopCode className="card-type-icon" style={{ color: p.accent }} />
+                            </div>
+                            <div className="project-card-body">
+                                <span className="project-card-category" style={{ color: p.accent }}>Interviews & AI</span>
+                                <h3 className="project-card-title">{p.title}</h3>
+                                <p className="project-card-desc">{p.desc}</p>
+                                <div className="project-card-footer">
+                                    <Link to={`/project/${p.id}`} className="card-button" style={{
+                                        width: '100%',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        display: 'flex',
+                                        color: '#0a0a0f',
+                                        background: p.accent || 'var(--primary)',
+                                        borderColor: p.accent || 'var(--primary)',
+                                        padding: '0.85rem 1.5rem',
+                                        borderRadius: '30px',
+                                        textDecoration: 'none',
+                                        fontWeight: '800',
+                                        fontSize: '0.9rem',
+                                        boxShadow: `0 8px 20px -6px ${p.accent}50`
+                                    }}>
+                                        Explore Deep Dive →
+                                    </Link>
+                                </div>
+                            </div>
+                        </motion.div>
+                    ))}
+
                     {/* TruthStorm */}
                     {featuredProjects.filter(p => p.id === 'truthstorm').map(p => (
                         <motion.div
@@ -252,7 +262,7 @@ const Projects = () => {
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: 0.1 }}
+                            transition={{ duration: 0.4, delay: 0.25 }}
                             whileHover={{ y: -8, borderColor: p.accent }}
                             style={{ '--card-accent': p.accent }}
                         >
@@ -266,17 +276,23 @@ const Projects = () => {
                                 <h3 className="project-card-title">{p.title}</h3>
                                 <p className="project-card-desc">{p.desc}</p>
                                 <div className="project-card-footer">
-                                    <div className="card-tech-row">
-                                        {p.tech.map((t, i) => <span key={i} title={t.name}>{t.icon}</span>)}
-                                    </div>
-                                    <div className="card-actions">
-                                        <a href={p.repo} target="_blank" rel="noreferrer" className="card-icon-btn" style={{ color: p.accent }} title="GitHub Repository">
-                                            <FaGithub size={16} />
-                                        </a>
-                                        <Link to={`/project/${p.id}`} className="card-button" style={{ color: p.accent, background: `${p.accent}18`, borderColor: `${p.accent}55` }}>
-                                            Deep Dive →
-                                        </Link>
-                                    </div>
+                                    <Link to={`/project/${p.id}`} className="card-button" style={{
+                                        width: '100%',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        display: 'flex',
+                                        color: '#0a0a0f',
+                                        background: p.accent || 'var(--primary)',
+                                        borderColor: p.accent || 'var(--primary)',
+                                        padding: '0.85rem 1.5rem',
+                                        borderRadius: '30px',
+                                        textDecoration: 'none',
+                                        fontWeight: '800',
+                                        fontSize: '0.9rem',
+                                        boxShadow: `0 8px 20px -6px ${p.accent}50`
+                                    }}>
+                                        Explore Deep Dive →
+                                    </Link>
                                 </div>
                             </div>
                         </motion.div>
@@ -290,7 +306,7 @@ const Projects = () => {
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: 0.2 }}
+                            transition={{ duration: 0.4, delay: 0.3 }}
                             whileHover={{ y: -8, borderColor: p.accent }}
                             style={{ '--card-accent': p.accent }}
                         >
@@ -304,17 +320,23 @@ const Projects = () => {
                                 <h3 className="project-card-title">{p.title}</h3>
                                 <p className="project-card-desc">{p.desc}</p>
                                 <div className="project-card-footer">
-                                    <div className="card-tech-row">
-                                        {p.tech.map((t, i) => <span key={i} title={t.name}>{t.icon}</span>)}
-                                    </div>
-                                    <div className="card-actions">
-                                        <a href={p.repo} target="_blank" rel="noreferrer" className="card-icon-btn" style={{ color: p.accent }} title="GitHub Repository">
-                                            <FaGithub size={16} />
-                                        </a>
-                                        <Link to={`/project/${p.id}`} className="card-button" style={{ color: p.accent, background: `${p.accent}18`, borderColor: `${p.accent}55` }}>
-                                            Deep Dive →
-                                        </Link>
-                                    </div>
+                                    <Link to={`/project/${p.id}`} className="card-button" style={{
+                                        width: '100%',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        display: 'flex',
+                                        color: '#0a0a0f',
+                                        background: p.accent || 'var(--primary)',
+                                        borderColor: p.accent || 'var(--primary)',
+                                        padding: '0.85rem 1.5rem',
+                                        borderRadius: '30px',
+                                        textDecoration: 'none',
+                                        fontWeight: '800',
+                                        fontSize: '0.9rem',
+                                        boxShadow: `0 8px 20px -6px ${p.accent}50`
+                                    }}>
+                                        Explore Deep Dive →
+                                    </Link>
                                 </div>
                             </div>
                         </motion.div>
@@ -328,7 +350,7 @@ const Projects = () => {
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: 0.3 }}
+                            transition={{ duration: 0.4, delay: 0.35 }}
                             whileHover={{ y: -8, borderColor: p.accent }}
                             style={{ '--card-accent': p.accent }}
                         >
@@ -342,17 +364,23 @@ const Projects = () => {
                                 <h3 className="project-card-title">{p.title}</h3>
                                 <p className="project-card-desc">{p.desc}</p>
                                 <div className="project-card-footer">
-                                    <div className="card-tech-row">
-                                        {p.tech.map((t, i) => <span key={i} title={t.name}>{t.icon}</span>)}
-                                    </div>
-                                    <div className="card-actions">
-                                        <a href={p.repo} target="_blank" rel="noreferrer" className="card-icon-btn" style={{ color: p.accent }} title="GitHub Repository">
-                                            <FaGithub size={16} />
-                                        </a>
-                                        <Link to={`/project/${p.id}`} className="card-button" style={{ color: p.accent, background: `${p.accent}18`, borderColor: `${p.accent}55` }}>
-                                            Deep Dive →
-                                        </Link>
-                                    </div>
+                                    <Link to={`/project/${p.id}`} className="card-button" style={{
+                                        width: '100%',
+                                        textAlign: 'center',
+                                        justifyContent: 'center',
+                                        display: 'flex',
+                                        color: '#0a0a0f',
+                                        background: p.accent || 'var(--primary)',
+                                        borderColor: p.accent || 'var(--primary)',
+                                        padding: '0.85rem 1.5rem',
+                                        borderRadius: '30px',
+                                        textDecoration: 'none',
+                                        fontWeight: '800',
+                                        fontSize: '0.9rem',
+                                        boxShadow: `0 8px 20px -6px ${p.accent}50`
+                                    }}>
+                                        Explore Deep Dive →
+                                    </Link>
                                 </div>
                             </div>
                         </motion.div>

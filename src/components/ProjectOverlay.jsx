@@ -1,9 +1,8 @@
 import React, { useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTimes, FaGithub, FaExternalLinkAlt, FaYoutube } from 'react-icons/fa';
-import { SiPostman } from 'react-icons/si';
-import { featuredProjects } from './Projects';
+import { FaTimes, FaGithub, FaExternalLinkAlt, FaYoutube, FaLaptopCode, FaCogs, FaFilePdf } from 'react-icons/fa';
+import { featuredProjects } from '../data/projectsData';
 
 const ProjectOverlay = () => {
     const { id } = useParams();
@@ -11,6 +10,8 @@ const ProjectOverlay = () => {
 
     // Find the project. If not found, project is undefined.
     const project = featuredProjects.find(p => p.id === id);
+
+    console.log("ProjectOverlay Render -> ID:", id, "Matched Project Object:", project);
 
     // Prevent body scroll when overlay is open.
     useEffect(() => {
@@ -29,25 +30,24 @@ const ProjectOverlay = () => {
     };
 
     return (
-        <AnimatePresence>
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                style={{
-                    position: 'fixed',
-                    inset: 0,
-                    zIndex: 9999,
-                    background: `radial-gradient(circle at 50% 50%, ${project.accent}20 0%, rgba(10, 15, 30, 0.98) 70%)`,
-                    backdropFilter: 'blur(20px)',
-                    display: 'flex',
-                    alignItems: 'flex-start',
-                    justifyContent: 'center',
-                    overflowY: 'auto',
-                    padding: 'clamp(1rem, 4vw, 2rem)',
-                    paddingTop: 'clamp(4rem, 10vw, 5rem)',
-                }}
-            >
+        <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3 }}
+            style={{
+                position: 'fixed',
+                inset: 0,
+                zIndex: 9999,
+                background: `radial-gradient(circle at 50% 50%, ${project.accent}20 0%, rgba(10, 15, 30, 0.98) 70%)`,
+                backdropFilter: 'blur(20px)',
+                display: 'flex',
+                alignItems: 'flex-start',
+                justifyContent: 'center',
+                overflowY: 'auto',
+                padding: 'clamp(1rem, 4vw, 2rem)',
+                paddingTop: 'clamp(4rem, 10vw, 5rem)',
+            }}
+        >
                 {/* Close Button Background Area */}
                 <div style={{ position: 'absolute', inset: 0 }} onClick={handleClose} />
 
@@ -143,61 +143,90 @@ const ProjectOverlay = () => {
                             gap: '2rem',
                             marginBottom: '3rem'
                         }}>
-                            {/* YouTube Box */}
-                            <motion.a 
-                                href={project.youtube || "#"} 
-                                target="_blank" 
-                                rel="noreferrer"
-                                whileHover={{ scale: 1.03, y: -5, boxShadow: `0 15px 35px -10px ${project.accent}80`, borderColor: project.accent }}
-                                style={{
-                                    background: 'rgba(255,255,255,0.03)',
-                                    borderRadius: '20px',
-                                    padding: '2.5rem 2rem',
-                                    border: '1px solid rgba(255,255,255,0.08)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'center',
-                                    textAlign: 'center',
-                                    textDecoration: 'none',
-                                    color: '#fff'
-                                }}
-                            >
-                                <FaYoutube size={50} color="#FF0000" style={{ marginBottom: '1.5rem', filter: 'drop-shadow(0 0 15px rgba(255,0,0,0.4))' }} />
-                                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.4rem' }}>YouTube Demo</h3>
-                                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem', marginBottom: '2rem' }}>Watch a full walkthrough of the application features.</p>
-                                <div style={{ marginTop: 'auto', background: `${project.accent}20`, color: project.accent, padding: '0.6rem 1.5rem', borderRadius: '50px', fontWeight: 'bold' }}>Watch Video</div>
-                            </motion.a>
-
-                            {/* API Postman Box */}
-                            <motion.a 
-                                href={project.postman || "#"} 
-                                target="_blank" 
-                                rel="noreferrer"
-                                whileHover={{ scale: 1.03, y: -5, boxShadow: `0 15px 35px -10px ${project.accent}80`, borderColor: project.accent }}
-                                style={{
-                                    background: 'rgba(255,255,255,0.03)',
-                                    borderRadius: '20px',
-                                    padding: '2.5rem 2rem',
-                                    border: '1px solid rgba(255,255,255,0.08)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'center',
-                                    textAlign: 'center',
-                                    textDecoration: 'none',
-                                    color: '#fff'
-                                }}
-                            >
-                                <SiPostman size={50} color="#FF6C37" style={{ marginBottom: '1.5rem', filter: 'drop-shadow(0 0 15px rgba(255,108,55,0.4))' }} />
-                                <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.4rem' }}>API Documentation</h3>
-                                <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem', marginBottom: '2rem' }}>Explore the backend endpoints via Postman.</p>
-                                <div style={{ marginTop: 'auto', background: `${project.accent}20`, color: project.accent, padding: '0.6rem 1.5rem', borderRadius: '50px', fontWeight: 'bold' }}>View API</div>
-                            </motion.a>
-
+                            {project.youtube ? (
+                                <motion.a 
+                                    href={project.youtube} 
+                                    target="_blank" 
+                                    rel="noreferrer"
+                                    whileHover={{ scale: 1.03, y: -5, boxShadow: `0 15px 35px -10px ${project.accent}80`, borderColor: project.accent }}
+                                    style={{
+                                        background: 'rgba(255,255,255,0.03)',
+                                        borderRadius: '20px',
+                                        padding: '2.5rem 2rem',
+                                        border: '1px solid rgba(255,255,255,0.08)',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'center',
+                                        textAlign: 'center',
+                                        textDecoration: 'none',
+                                        color: '#fff'
+                                    }}
+                                >
+                                    <FaYoutube size={50} color="#FF0000" style={{ marginBottom: '1.5rem', filter: 'drop-shadow(0 0 15px rgba(255,0,0,0.4))' }} />
+                                    <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.4rem' }}>YouTube Demo</h3>
+                                    <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem', marginBottom: '2rem' }}>Watch a full walkthrough of the application features.</p>
+                                    <div style={{ marginTop: 'auto', background: `${project.accent}20`, color: project.accent, padding: '0.6rem 1.5rem', borderRadius: '50px', fontWeight: 'bold' }}>Watch Video</div>
+                                </motion.a>
+                            ) : (
+                                <motion.a 
+                                    href={project.repo} 
+                                    target="_blank" 
+                                    rel="noreferrer"
+                                    whileHover={{ scale: 1.02, y: -5, boxShadow: `0 15px 35px -10px ${project.accent}80`, borderColor: project.accent }}
+                                    style={{
+                                        background: 'rgba(255,255,255,0.03)',
+                                        borderRadius: '20px',
+                                        padding: '3rem 2rem',
+                                        border: `1px solid ${project.accent}30`,
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'center',
+                                        textAlign: 'center',
+                                        textDecoration: 'none',
+                                        color: '#fff',
+                                        gridColumn: '1 / -1'
+                                    }}
+                                >
+                                    <FaGithub size={60} color={project.accent} style={{ marginBottom: '1.5rem', filter: `drop-shadow(0 0 15px ${project.accent}40)` }} />
+                                    <h3 style={{ margin: '0 0 0.75rem 0', fontSize: '1.6rem', fontWeight: '800' }}>Explore Codebase</h3>
+                                    <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '1rem', marginBottom: '2.5rem', maxWidth: '650px', lineHeight: 1.6 }}>
+                                        Browse the complete implementation, production-grade codebase architecture, and modular developer tools on GitHub.
+                                    </p>
+                                    <div style={{ 
+                                        marginTop: 'auto', 
+                                        background: project.accent, 
+                                        color: '#0a0a0f', 
+                                        padding: '0.9rem 3rem', 
+                                        borderRadius: '50px', 
+                                        fontWeight: '800',
+                                        fontSize: '1rem',
+                                        boxShadow: `0 8px 20px -6px ${project.accent}50` 
+                                    }}>
+                                        View Repository
+                                    </div>
+                                </motion.a>
+                            )}
                         </div>
 
                         {/* Image Showcase */}
                         <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
-                            <img src={project.img} alt={project.title} style={{ width: '100%', height: 'auto', display: 'block' }} />
+                            {project.img ? (
+                                <img src={project.img} alt={project.title} style={{ width: '100%', height: 'auto', display: 'block' }} />
+                            ) : (
+                                <div style={{
+                                    width: '100%',
+                                    aspectRatio: '16/9',
+                                    background: `linear-gradient(135deg, ${project.accent}15 0%, ${project.accent}30 100%)`,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontSize: '6rem',
+                                    color: project.accent,
+                                    textShadow: `0 0 40px ${project.accent}40`
+                                }}>
+                                    {project.icon || <FaLaptopCode />}
+                                </div>
+                            )}
                         </div>
                         
                         <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginTop: '4rem', flexWrap: 'wrap' }}>
@@ -211,21 +240,50 @@ const ProjectOverlay = () => {
                             >
                                 <FaGithub size={20} /> Source Code
                             </motion.a>
-                            <motion.a 
-                                whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${project.accent}80` }}
-                                whileTap={{ scale: 0.95 }}
-                                href={project.demo} 
-                                target="_blank" 
-                                rel="noreferrer" 
-                                style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', background: project.accent, color: '#fff', padding: '1rem 2.5rem', borderRadius: '50px', textDecoration: 'none', fontWeight: 'bold' }}
-                            >
-                                <FaExternalLinkAlt size={18} /> Live App
-                            </motion.a>
+                            {project.demo && project.demo !== "#" ? (
+                                <motion.a 
+                                    whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${project.accent}80` }}
+                                    whileTap={{ scale: 0.95 }}
+                                    href={project.demo} 
+                                    target="_blank" 
+                                    rel="noreferrer" 
+                                    style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', background: project.accent, color: '#fff', padding: '1rem 2.5rem', borderRadius: '50px', textDecoration: 'none', fontWeight: 'bold' }}
+                                >
+                                    <FaExternalLinkAlt size={18} /> Live App
+                                </motion.a>
+                            ) : (
+                                <div style={{ 
+                                    display: 'flex', 
+                                    alignItems: 'center', 
+                                    gap: '0.8rem', 
+                                    padding: '1rem 2rem', 
+                                    background: 'rgba(255,255,255,0.03)', 
+                                    color: 'rgba(255,255,255,0.5)', 
+                                    borderRadius: '50px', 
+                                    border: '1px dashed rgba(255,255,255,0.15)',
+                                    fontSize: '0.9rem',
+                                    fontWeight: '600'
+                                }}>
+                                    <FaLaptopCode size={18} style={{ color: project.accent }} /> 
+                                    Setup locally by following the steps in the Git repository
+                                </div>
+                            )}
+                            {project.ppt && (
+                                <motion.a 
+                                    whileHover={{ scale: 1.05, boxShadow: `0 0 20px ${project.accent}80` }}
+                                    whileTap={{ scale: 0.95 }}
+                                    href={project.ppt} 
+                                    target="_blank" 
+                                    rel="noreferrer" 
+                                    style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', padding: '1rem 2.5rem', background: 'rgba(255, 210, 63, 0.15)', color: project.accent, borderRadius: '50px', textDecoration: 'none', fontWeight: 'bold', border: `1px solid ${project.accent}50` }}
+                                >
+                                    <FaFilePdf size={18} /> View Presentation
+                                </motion.a>
+                            )}
                         </div>
                     </div>
-                </motion.div>
             </motion.div>
-        </AnimatePresence>
+        </motion.div>
     );
 };
 
