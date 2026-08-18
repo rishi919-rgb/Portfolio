@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FaGithub, FaYoutube, FaFileAlt } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { TypeAnimation } from 'react-type-animation';
+import landingPhoto from '../assets/Images/landing_photo.png';
 
 
 const Hero = () => {
@@ -189,7 +190,7 @@ const Hero = () => {
                         }}></div>
 
                         <img
-                            src="https://res.cloudinary.com/dpkugdw9y/image/upload/v1770537456/WhatsApp_Image_2026-02-08_at_1.26.32_PM_oc8mw6.jpg"
+                            src={landingPhoto}
                             alt="Rishikesh Singh"
                             style={{
                                 width: '100%',
