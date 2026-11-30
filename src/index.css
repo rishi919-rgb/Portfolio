@@ -77,6 +77,8 @@
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #333333 transparent;
 }
 
 body {
@@ -84,6 +86,7 @@ body {
   color: var(--text-main);
   min-height: 100vh;
   line-height: 1.6;
+  overflow-x: hidden;
   /* subtle background mesh/gradient for depth */
   background-image:
     radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
