@@ -127,22 +127,22 @@ const Contact = () => {
 
                 {/* Social Links for Consistency */}
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '1.5rem', marginTop: '3rem', flexWrap: 'wrap' }}>
-                    <a href="https://github.com/rishi919-rgb" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = 'var(--text-main)'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
+                    <a href="https://github.com/rishi919-rgb" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh GitHub" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = 'var(--text-main)'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
                         <FaGithub />
                     </a>
-                    <a href="https://www.linkedin.com/in/rishikesh-singh-45661428a/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#0077b5'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
+                    <a href="https://www.linkedin.com/in/rishikesh-singh-45661428a/" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh LinkedIn" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#0077b5'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
                         <FaLinkedin />
                     </a>
-                    <a href="https://x.com/Rishike7157746" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#1DA1F2'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
+                    <a href="https://x.com/Rishike7157746" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh on X" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#1DA1F2'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
                         <FaTwitter />
                     </a>
-                    <a href="https://www.instagram.com/_rishikesh_singh__" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#E1306C'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
+                    <a href="https://www.instagram.com/_rishikesh_singh__" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh Instagram" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#E1306C'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
                         <FaInstagram />
                     </a>
-                    <a href="https://youtube.com/@rishikesh919" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#FF0000'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
+                    <a href="https://youtube.com/@rishikesh919" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh YouTube" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#FF0000'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
                         <FaYoutube />
                     </a>
-                    <a href="mailto:rishikesh.singhges@gmail.com" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#EA4335'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
+                    <a href="mailto:rishikesh.singhges@gmail.com" aria-label="Email Rishikesh Singh" style={{ color: 'var(--text-muted)', fontSize: '1.5rem', transition: 'color 0.3s' }} onMouseOver={(e) => e.target.style.color = '#EA4335'} onMouseOut={(e) => e.target.style.color = 'var(--text-muted)'}>
                         <FaEnvelope />
                     </a>
                 </div>

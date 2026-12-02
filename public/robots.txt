@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rishikesh-singh.vercel.app/sitemap.xml
+Sitemap: https://rishikesh-singh.cv/sitemap.xml
+Host: https://rishikesh-singh.cv

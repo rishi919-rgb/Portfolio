@@ -219,6 +219,7 @@ const Navbar = () => {
 
                 {/* Hamburger Button */}
                 <button
+                    aria-label="Open navigation menu"
                     onClick={() => setIsOpen(true)}
                     style={{
                         background: 'var(--nav-glass)',
@@ -260,6 +261,7 @@ const Navbar = () => {
                     >
                         {/* Close Button */}
                         <button
+                            aria-label="Close navigation menu"
                             onClick={() => setIsOpen(false)}
                             style={{
                                 position: 'absolute',

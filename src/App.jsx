@@ -29,18 +29,20 @@ function AppContent() {
       <ScrollShapes />
       <CustomCursor />
       <Navbar />
-      <Hero />
-      <About />
-      <Certificates />
-      <Skills />
-      <Projects />
-      <Research />
-      <FigmaDesigns />
-      <Hackathons />
-      <Achievements />
-      <Education />
-      <CodeAndCommunity /> {/* Merged Section */}
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Certificates />
+        <Skills />
+        <Projects />
+        <Research />
+        <FigmaDesigns />
+        <Hackathons />
+        <Achievements />
+        <Education />
+        <CodeAndCommunity /> {/* Merged Section */}
+        <Contact />
+      </main>
       
       {/* Overlay Routings */}
       <Routes>

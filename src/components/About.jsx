@@ -22,7 +22,8 @@ const About = () => {
                     <div className="glass-card" style={{ padding: '10px', borderRadius: '24px', transform: 'rotate(-2deg)' }}>
                         <img
                             src="https://res.cloudinary.com/dpkugdw9y/image/upload/v1770272999/new_ybxph5.jpg"
-                            alt="Rishikesh Casual"
+                            alt="Rishikesh Singh — Full Stack and AI Developer"
+                            loading="lazy"
                             style={{
                                 width: '100%',
                                 borderRadius: '16px',

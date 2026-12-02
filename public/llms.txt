@@ -1,0 +1,25 @@
+# Rishikesh Singh Portfolio
+
+> Official personal portfolio website of Rishikesh Singh (Rishikesh), Full Stack Developer, AI Systems Engineer, and Open Source Contributor at Apache Software Foundation and FOSSASIA.
+
+- Canonical URL: https://rishikesh-singh.cv/
+- Resume PDF: https://rishikesh-singh.cv/Rishikesh_Singh_Resume.pdf
+- Email: rishikesh.singhges@gmail.com
+- Education: B.Tech / B.E. Computer Science, Swaminarayan University (Coding Gita), Gujarat, India
+
+## Featured Projects
+- [Drishti — The Third Eye](https://rishikesh-singh.cv/project/drishti): AI visual assistant for the visually impaired using computer vision (YOLOv8, TensorFlow.js, Gemini AI, TypeScript).
+- [FasalRakshak AI](https://rishikesh-singh.cv/project/fasalrakshak): Agricultural intelligence companion built with React, Node.js, MongoDB, and Gemini AI.
+- [DevMind (Continuum)](https://rishikesh-singh.cv/project/devmind): Self-healing AI engineering agent using Vectorize Hindsight memory and cascadeflow runtime model routing.
+- [InterVue AI](https://rishikesh-singh.cv/project/intervue-ai): Real-time AI mock interview platform with Next.js 14, WebRTC LiveAvatar, Groq LLM, and Deepgram voice pipeline.
+- [TruthStorm AI](https://rishikesh-singh.cv/project/truthstorm): Multimodal digital forensics and misinformation verification platform.
+- [Debate AI](https://rishikesh-singh.cv/project/debate-ai): LLM-powered academic debate moderator with fallacy detection built with LangChain and FastAPI.
+- [Movie Explorer](https://rishikesh-singh.cv/project/movie-explorer): React 19 + TMDB cinematic discovery web app.
+
+## Research & Open Source
+- Research Paper: NyayaSetu — Integrated Full-Stack Web Platform for Undertrial Prisoner Legal Aid Matching & Default Bail Eligibility Detection (ICETAI 2026, Paper ID ICETAI26_070).
+- GitHub: https://github.com/rishi919-rgb
+- LinkedIn: https://www.linkedin.com/in/rishikesh-singh-45661428a/
+- LeetCode: https://leetcode.com/u/rishi919/
+- YouTube: https://youtube.com/@rishikesh919
+- X (Twitter): https://x.com/Rishike7157746

@@ -1,7 +1,9 @@
 {
   "name": "Rishikesh Singh Portfolio",
-  "short_name": "Rishikesh",
+  "short_name": "Rishikesh Portfolio",
+  "description": "Official developer portfolio of Rishikesh Singh — Full Stack Developer, AI Systems Engineer, and Open Source Contributor.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#07141f",
   "theme_color": "#06131f",
@@ -11,6 +13,18 @@
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }

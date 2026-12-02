@@ -103,7 +103,7 @@ const Hero = () => {
                         fontSize: 'clamp(1.2rem, 4vw, 2.2rem)',
                         fontWeight: '500',
                         color: 'var(--text-muted)',
-                        marginBottom: '2.5rem',
+                        marginBottom: '1.2rem',
                         minHeight: '40px'
                     }}>
                         <TypeAnimation
@@ -122,6 +122,16 @@ const Hero = () => {
                         />
                     </h2>
 
+                    <p style={{
+                        fontSize: 'clamp(0.95rem, 1.8vw, 1.05rem)',
+                        color: 'var(--text-muted)',
+                        lineHeight: '1.65',
+                        maxWidth: '560px',
+                        marginBottom: '2rem',
+                    }}>
+                        Welcome to the official developer portfolio of <strong>Rishikesh Singh</strong> (Rishikesh) — building responsive React frontends, scalable Node.js &amp; Python backends, and production AI systems.
+                    </p>
+
                     <div className="hero-actions">
                         <a 
                             href="/Rishikesh_Singh_Resume.pdf" 
@@ -136,21 +146,21 @@ const Hero = () => {
                         <div className="hero-divider"></div>
 
                         <div className="hero-social-icons">
-                            <a href="https://github.com/rishi919-rgb" target="_blank" rel="noreferrer"
+                            <a href="https://github.com/rishi919-rgb" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh GitHub Profile" title="GitHub"
                                 style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
                                 onMouseEnter={(e) => e.target.style.color = 'var(--text-main)'}
                                 onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
                             >
                                 <FaGithub />
                             </a>
-                            <a href="https://leetcode.com/u/rishi919/" target="_blank" rel="noreferrer"
+                            <a href="https://leetcode.com/u/rishi919/" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh LeetCode Profile" title="LeetCode"
                                 style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
                                 onMouseEnter={(e) => e.target.style.color = '#FFA116'}
                                 onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
                             >
                                 <SiLeetcode />
                             </a>
-                            <a href="https://youtube.com/@rishikesh919?si=pFxVoG8UK41t6pYE" target="_blank" rel="noreferrer"
+                            <a href="https://youtube.com/@rishikesh919?si=pFxVoG8UK41t6pYE" target="_blank" rel="noopener noreferrer" aria-label="Rishikesh Singh YouTube Channel" title="YouTube"
                                 style={{ color: 'var(--text-muted)', fontSize: '1.8rem', transition: 'color 0.2s' }}
                                 onMouseEnter={(e) => e.target.style.color = '#FF0000'}
                                 onMouseLeave={(e) => e.target.style.color = 'var(--text-muted)'}
@@ -191,7 +201,7 @@ const Hero = () => {
 
                         <img
                             src={landingPhoto}
-                            alt="Rishikesh Singh"
+                            alt="Rishikesh Singh — Full Stack Developer Portfolio"
                             style={{
                                 width: '100%',
                                 height: '100%',
