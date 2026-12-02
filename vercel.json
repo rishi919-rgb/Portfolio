@@ -2,25 +2,47 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "rishikesh-singh.vercel.app"
         }
       ],
-      "destination": "https://rishikesh-singh.cv/:path*",
+      "destination": "https://rishikesh-singh.cv/",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "rishikesh-singh.vercel.app"
+        }
+      ],
+      "destination": "https://rishikesh-singh.cv/:path+",
+      "permanent": true
+    },
+    {
+      "source": "/",
       "has": [
         {
           "type": "host",
           "value": "www.rishikesh-singh.cv"
         }
       ],
-      "destination": "https://rishikesh-singh.cv/:path*",
+      "destination": "https://rishikesh-singh.cv/",
+      "permanent": true
+    },
+    {
+      "source": "/:path+",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.rishikesh-singh.cv"
+        }
+      ],
+      "destination": "https://rishikesh-singh.cv/:path+",
       "permanent": true
     }
   ],
