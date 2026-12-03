@@ -57,6 +57,15 @@
       ]
     },
     {
+      "source": "/(favicon\\.ico|favicon\\.svg|favicon-48\\.png|favicon-96\\.png|favicon-192\\.png|favicon-512\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
