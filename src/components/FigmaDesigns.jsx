@@ -67,7 +67,7 @@ const FigmaDesigns = () => {
                                 overflow: 'hidden'
                             }}>
                                 {project.img && (project.img.startsWith('/') || project.img.startsWith('http') || project.img.startsWith('data:') || !project.img.includes('Figma-logo.svg')) ? (
-                                    <img src={project.img} alt={project.title} style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
+                                    <img src={project.img} alt={project.title} loading="lazy" decoding="async" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
                                 ) : (
                                     <div style={{ height: '220px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                         <FaFigma size={48} color="#F24E1E" style={{ opacity: 0.5 }} />

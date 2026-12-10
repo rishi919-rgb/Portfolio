@@ -202,6 +202,8 @@ const Hero = () => {
                         <img
                             src={landingPhoto}
                             alt="Rishikesh Singh — Full Stack Developer Portfolio"
+                            decoding="async"
+                            fetchPriority="high"
                             style={{
                                 width: '100%',
                                 height: '100%',

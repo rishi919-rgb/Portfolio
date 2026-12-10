@@ -1,42 +1,42 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useSpring, useMotionValue } from 'framer-motion';
 
+const detectTouchDevice = () => {
+    if (typeof window === 'undefined') return false;
+    return (
+        window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ||
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0
+    );
+};
+
 const CustomCursor = () => {
-    // Native motion values (GPU accelerated, no React state re-renders)
+    const [isTouchDevice] = useState(detectTouchDevice);
+
     const cursorX = useMotionValue(-100);
     const cursorY = useMotionValue(-100);
 
-    // Spring configurations for smooth lag-free following
-    const springConfigOuter = { damping: 25, stiffness: 200, mass: 0.5 };
-    const springConfigInner = { damping: 40, stiffness: 800, mass: 0.1 };
-
-    const outerX = useSpring(cursorX, springConfigOuter);
-    const outerY = useSpring(cursorY, springConfigOuter);
-
-    const innerX = useSpring(cursorX, springConfigInner);
-    const innerY = useSpring(cursorY, springConfigInner);
+    const outerX = useSpring(cursorX, { damping: 25, stiffness: 200, mass: 0.5 });
+    const outerY = useSpring(cursorY, { damping: 25, stiffness: 200, mass: 0.5 });
+    const innerX = useSpring(cursorX, { damping: 40, stiffness: 800, mass: 0.1 });
+    const innerY = useSpring(cursorY, { damping: 40, stiffness: 800, mass: 0.1 });
 
     useEffect(() => {
+        if (isTouchDevice) return;
+
         const mouseMove = (e) => {
             cursorX.set(e.clientX);
             cursorY.set(e.clientY);
         };
 
-        window.addEventListener("mousemove", mouseMove);
-        return () => window.removeEventListener("mousemove", mouseMove);
-    }, []);
-
-    // If on mobile/touch device, don't render this heavy effect
-    const [isTouchDevice, setIsTouchDevice] = useState(false);
-    useEffect(() => {
-        setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    }, []);
+        window.addEventListener('mousemove', mouseMove, { passive: true });
+        return () => window.removeEventListener('mousemove', mouseMove);
+    }, [isTouchDevice, cursorX, cursorY]);
 
     if (isTouchDevice) return null;
 
     return (
         <>
-            {/* Outer Glowing Ring */}
             <motion.div
                 style={{
                     position: 'fixed',
@@ -45,7 +45,7 @@ const CustomCursor = () => {
                     width: '40px',
                     height: '40px',
                     borderRadius: '50%',
-                    border: '1px solid rgba(96, 165, 250, 0.4)', // Faint primary
+                    border: '1px solid rgba(96, 165, 250, 0.4)',
                     pointerEvents: 'none',
                     zIndex: 99998,
                     x: outerX,
@@ -53,10 +53,10 @@ const CustomCursor = () => {
                     translateX: '-50%',
                     translateY: '-50%',
                     backgroundColor: 'rgba(96, 165, 250, 0.05)',
-                    boxShadow: '0 0 20px rgba(96, 165, 250, 0.2)'
+                    boxShadow: '0 0 20px rgba(96, 165, 250, 0.2)',
+                    willChange: 'transform'
                 }}
             />
-            {/* Inner Core Dot */}
             <motion.div
                 style={{
                     position: 'fixed',
@@ -72,7 +72,8 @@ const CustomCursor = () => {
                     y: innerY,
                     translateX: '-50%',
                     translateY: '-50%',
-                    boxShadow: '0 0 10px var(--primary)'
+                    boxShadow: '0 0 10px var(--primary)',
+                    willChange: 'transform'
                 }}
             />
         </>

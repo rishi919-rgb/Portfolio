@@ -9,11 +9,6 @@ import hackarambhGroupImg1 from '../assets/Images/IMG_1871.jpg';
 import hackarambhGroupImg2 from '../assets/Images/IMG_20260710_174548.jpg';
 import biothonIndCert from '../assets/Images/certificates/Rishikesh_Singh.jpg';
 import biothonTeamCert from '../assets/Images/certificates/TM_GPKBPY_PseudoCode.jpg';
-import continuum1 from '../assets/Images/continuum_1.jpg';
-import continuum2 from '../assets/Images/continuum_2.jpg';
-import continuum3 from '../assets/Images/continuum_3.jpg';
-import continuum4 from '../assets/Images/continuum_4.jpg';
-import continuum5 from '../assets/Images/continuum_5.jpg';
 
 const Hackathons = () => {
     const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -42,7 +37,7 @@ const Hackathons = () => {
             track: "AI & Agents Track (Backend-Specific Project)",
             accentColor: '#2BA8A2',
             projectLink: "/project/devmind",
-            images: [hackarambhGroupImg1, hackarambhGroupImg2, continuum1, continuum2, continuum3, continuum4, continuum5],
+            images: [hackarambhGroupImg1, hackarambhGroupImg2],
             problem: "AI Agent systems and LLM reasoning loops suffer from state loss between user sessions, leading to disjointed behavior. Furthermore, blindly routing every request to premium foundation models creates unsustainable costs, high latency, and budget exhaustion.",
             solution: "Designed and built Continuum, a high-performance backend-specific agent system. It integrates Vectorize Hindsight memory to allow agents to retain, recall, and reflect on historical engineering context across sessions. It couples this with cascadeflow for runtime intelligence, enabling dynamic model routing, cost controls, latency budgets, and escalation fallback routing with complete auditable logs.",
             outcome: "🚀 Featured Hackarambh Submission demonstrating memory-influenced behavior and cost-aware runtime routing",
@@ -136,6 +131,8 @@ const Hackathons = () => {
                                             <img 
                                                 src={img} 
                                                 alt={`${hack.name} ${i + 1}`} 
+                                                loading="lazy"
+                                                decoding="async"
                                                 style={{ 
                                                     width: '100%', 
                                                     height: '100%', 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaTimes, FaBuilding, FaTrophy } from 'react-icons/fa';
+import { FaTimes, FaBuilding, FaTrophy, FaFilePdf, FaExpandAlt } from 'react-icons/fa';
 
 // Importing images directly
 import cert1 from '../assets/WhatsApp Image 2026-02-04 a.jpeg';
@@ -24,7 +24,8 @@ import biothonTeamCert from '../assets/Images/certificates/TM_GPKBPY_PseudoCode.
 
 const Certificates = () => {
     const [selectedCert, setSelectedCert] = useState(null);
-    const [visibleCount, setVisibleCount] = useState(window.innerWidth <= 768 ? 4 : 8);
+    const defaultCount = typeof window !== 'undefined' && window.innerWidth <= 768 ? 4 : 8;
+    const [visibleCount, setVisibleCount] = useState(defaultCount);
 
     const credentialList = [
         { id: 'pdf-9', file: researchPaperCert, type: "pdf", title: "Research Paper Acceptance", event: "NyayaSetu Platform", issuer: "Research Paper Submission", category: "Accepted" },
@@ -91,11 +92,13 @@ const Certificates = () => {
                                 flexDirection: 'column'
                             }}
                         >
-                            <div style={{ aspectRatio: '1.414', overflow: 'hidden', borderRadius: '10px', background: '#e5e5e5', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', border: '1px solid rgba(255,255,255,0.1)' }}>
+                            <div style={{ aspectRatio: '1.414', overflow: 'hidden', borderRadius: '10px', background: cert.type === 'image' ? '#e5e5e5' : 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', border: '1px solid rgba(255,255,255,0.1)' }}>
                                 {cert.type === 'image' ? (
                                     <img
                                         src={cert.file}
-                                        alt="Certificate Preview"
+                                        alt={cert.title}
+                                        loading="lazy"
+                                        decoding="async"
                                         style={{
                                             width: '100%',
                                             height: '100%',
@@ -103,19 +106,47 @@ const Certificates = () => {
                                         }}
                                     />
                                 ) : (
-                                    /* Pointer-events set to none so it doesn't hijack the click from the parent div */
-                                    <iframe
-                                        src={`${cert.file}#view=FitH&toolbar=0&navpanes=0&scrollbar=0`}
-                                        style={{
-                                            width: '100%',
-                                            height: '100%',
-                                            border: 'none',
-                                            pointerEvents: 'none',
-                                            transform: 'scale(1.08)',
-                                            transformOrigin: 'center'
-                                        }}
-                                        tabIndex="-1"
-                                    />
+                                    <div style={{
+                                        width: '100%',
+                                        height: '100%',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        gap: '0.6rem',
+                                        padding: '1rem',
+                                        textAlign: 'center'
+                                    }}>
+                                        <div style={{
+                                            width: '44px',
+                                            height: '44px',
+                                            borderRadius: '12px',
+                                            background: 'rgba(239, 68, 68, 0.14)',
+                                            border: '1px solid rgba(239, 68, 68, 0.3)',
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center'
+                                        }}>
+                                            <FaFilePdf size={22} color="#ef4444" />
+                                        </div>
+                                        <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#f8fafc', lineHeight: 1.3 }}>
+                                            {cert.issuer}
+                                        </span>
+                                        <span style={{
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            gap: '5px',
+                                            fontSize: '0.68rem',
+                                            fontWeight: '600',
+                                            color: 'var(--secondary)',
+                                            background: 'rgba(96, 165, 250, 0.12)',
+                                            border: '1px solid rgba(96, 165, 250, 0.25)',
+                                            padding: '0.22rem 0.65rem',
+                                            borderRadius: '999px'
+                                        }}>
+                                            <FaExpandAlt size={9} /> Click to View PDF
+                                        </span>
+                                    </div>
                                 )}
                             </div>
                             
@@ -149,10 +180,10 @@ const Certificates = () => {
                     ))}
                 </div>
 
-                {credentialList.length > 8 && (
+                {credentialList.length > defaultCount && (
                     <div style={{ display: 'flex', justifyContent: 'center', marginTop: '3rem' }}>
                         <button
-                            onClick={() => setVisibleCount(prev => prev === 8 ? credentialList.length : 8)}
+                            onClick={() => setVisibleCount(prev => prev < credentialList.length ? credentialList.length : defaultCount)}
                             style={{
                                 padding: '0.8rem 2rem',
                                 borderRadius: '50px',
@@ -175,7 +206,7 @@ const Certificates = () => {
                                 e.target.style.color = 'var(--secondary)';
                             }}
                         >
-                            {visibleCount === 8 ? 'Load More Credentials' : 'Show Less'}
+                            {visibleCount < credentialList.length ? 'Load More Credentials' : 'Show Less'}
                         </button>
                     </div>
                 )}

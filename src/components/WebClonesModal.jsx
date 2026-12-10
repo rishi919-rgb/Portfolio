@@ -1,8 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { FaExternalLinkAlt, FaGithub, FaTimes, FaYoutube } from 'react-icons/fa';
+import shot1 from '../assets/Images/Screenshot 2026-02-08 142946.png'; // Disney
+import shot2 from '../assets/Images/Screenshot 2026-02-08 143012.png'; // Coffee
+import shot3 from '../assets/Images/Screenshot 2026-02-08 143026.png'; // Western
+import shot4 from '../assets/Images/Screenshot 2026-02-08 143040.png'; // Celestial
+import shot5 from '../assets/Images/Screenshot 2026-02-08 143054.png'; // Yeti
+import shot6 from '../assets/Images/Screenshot 2026-02-08 143102.png'; // Santa Cruz
 
-const WebClonesModal = ({ isOpen, onClose, clones }) => {
+const defaultWebClones = [
+    { title: "Santa Cruz", desc: "Pixel-perfect recreation of the iconic surf & skate brand's website with dynamic grids and vibrant aesthetics.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/santacruz/index.html", youtube: "https://youtu.be/4YDPAdaPmGk", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/santacruz", img: shot6 },
+    { title: "Yeti Cycles", desc: "High-end bicycle brand website clone featuring bold typography, smooth scrolling, and striking product showcases.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/yeticycles/index.html", youtube: "https://youtu.be/yge2ju4-7f0", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/yeticycles", img: shot5 },
+    { title: "Disney+ Clone", desc: "Streaming platform clone with immersive hero sections, carousel sliders, and signature Disney+ dark theme UI.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/disney/index.html", youtube: "https://youtu.be/YNn9YmUoiOc", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/disney", img: shot1 },
+    { title: "CoffeeHouse", desc: "Warm, inviting coffee shop website featuring elegant typography, menu showcases, and cozy atmosphere design.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/coffee/index.html", youtube: "https://youtu.be/AVgf1M_Z3V4", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/coffee", img: shot2 },
+    { title: "Western Rise", desc: "Outdoor apparel brand recreation with earthy tones, rugged imagery, and sophisticated e-commerce layout.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/westernrise/index.html", youtube: "https://youtu.be/Zx8Xwf-DEuk", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/westernrise", img: shot3 },
+    { title: "Celestial AI", desc: "Futuristic AI product landing page with cosmic visuals, particle effects, and sleek dark mode interface.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/Celestial/index.html", youtube: "https://youtu.be/uEgo9FEwLg4", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/Celestial", img: shot4 }
+];
+
+const WebClonesModal = ({ isOpen, onClose, clones = defaultWebClones }) => {
     if (!isOpen) return null;
 
     return (
@@ -99,6 +114,8 @@ const WebClonesModal = ({ isOpen, onClose, clones }) => {
                                 <img
                                     src={site.img}
                                     alt={site.title}
+                                    loading="lazy"
+                                    decoding="async"
                                     style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }}
                                     onMouseOver={(e) => e.target.style.transform = 'scale(1.05)'}
                                     onMouseOut={(e) => e.target.style.transform = 'scale(1)'}

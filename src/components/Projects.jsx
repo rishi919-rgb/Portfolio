@@ -1,27 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaGamepad, FaLaptopCode, FaCogs, FaShieldAlt, FaChartBar, FaSearch, FaBrain, FaFilm, FaYoutube } from 'react-icons/fa';
-import WebClonesModal from './WebClonesModal';
+import { FaLaptopCode, FaCogs, FaShieldAlt, FaBrain, FaFilm } from 'react-icons/fa';
 import { featuredProjects } from '../data/projectsData';
 
-// Screenshots - Games
-import shot1 from '../assets/Images/Screenshot 2026-02-08 142946.png'; // Disney
-import shot2 from '../assets/Images/Screenshot 2026-02-08 143012.png'; // Coffee
-import shot3 from '../assets/Images/Screenshot 2026-02-08 143026.png'; // Western
-import shot4 from '../assets/Images/Screenshot 2026-02-08 143040.png'; // Celestial
-import shot5 from '../assets/Images/Screenshot 2026-02-08 143054.png'; // Yeti
-import shot6 from '../assets/Images/Screenshot 2026-02-08 143102.png'; // Santa Cruz
-import shot7 from '../assets/Images/Screenshot 2026-02-08 143135.png'; // Weather
-import shot8 from '../assets/Images/Screenshot 2026-02-08 143205.png'; // News
+const WebClonesModal = lazy(() => import('./WebClonesModal'));
+
+// Screenshots - Mini Experiments
 import shot9 from '../assets/Images/Screenshot 2026-02-08 143240.png';
-import shot10 from '../assets/Images/Screenshot 2026-02-08 143327.png';
-import shot11 from '../assets/Images/Screenshot 2026-02-08 143356.png';
-import shot12 from '../assets/Images/Screenshot 2026-02-08 143409.png';
 import shot13 from '../assets/Images/Screenshot 2026-02-08 143420.png';
 import shot14 from '../assets/Images/Screenshot 2026-02-08 143453.png';
 import shot15 from '../assets/Images/Screenshot 2026-02-08 143510.png';
-import shot16 from '../assets/Images/Screenshot 2026-02-08 143522.png';
 
 const TechBadge = ({ icon, text }) => (
     <span className="tech-badge">
@@ -32,32 +21,6 @@ const TechBadge = ({ icon, text }) => (
 
 const Projects = () => {
     const [isClonesModalOpen, setIsClonesModalOpen] = useState(false);
-
-    const coreProjects = [
-        {
-            title: "Weather Dashboard",
-            desc: "Real-time weather station with historical tracking.",
-            repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Weather%20Api",
-            img: shot7,
-            accent: "#0ea5e9"
-        },
-        {
-            title: "News Aggregator",
-            desc: "Global news feed with dynamic filtering.",
-            repo: "https://github.com/rishi919-rgb/AssignmentsCG",
-            img: shot8,
-            accent: "#ef4444"
-        }
-    ];
-
-    const webClones = [
-        { title: "Santa Cruz", desc: "Pixel-perfect recreation of the iconic surf & skate brand's website with dynamic grids and vibrant aesthetics.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/santacruz/index.html", youtube: "https://youtu.be/4YDPAdaPmGk", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/santacruz", img: shot6 },
-        { title: "Yeti Cycles", desc: "High-end bicycle brand website clone featuring bold typography, smooth scrolling, and striking product showcases.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/yeticycles/index.html", youtube: "https://youtu.be/yge2ju4-7f0", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/yeticycles", img: shot5 },
-        { title: "Disney+ Clone", desc: "Streaming platform clone with immersive hero sections, carousel sliders, and signature Disney+ dark theme UI.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/disney/index.html", youtube: "https://youtu.be/YNn9YmUoiOc", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/disney", img: shot1 },
-        { title: "CoffeeHouse", desc: "Warm, inviting coffee shop website featuring elegant typography, menu showcases, and cozy atmosphere design.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/coffee/index.html", youtube: "https://youtu.be/AVgf1M_Z3V4", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/coffee", img: shot2 },
-        { title: "Western Rise", desc: "Outdoor apparel brand recreation with earthy tones, rugged imagery, and sophisticated e-commerce layout.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/westernrise/index.html", youtube: "https://youtu.be/Zx8Xwf-DEuk", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/westernrise", img: shot3 },
-        { title: "Celestial AI", desc: "Futuristic AI product landing page with cosmic visuals, particle effects, and sleek dark mode interface.", demo: "https://rishikesh-side-project.vercel.app/Web%20Clones/Celestial/index.html", youtube: "https://youtu.be/uEgo9FEwLg4", repo: "https://github.com/rishi919-rgb/AssignmentsCG/tree/main/Web%20Clones/Celestial", img: shot4 }
-    ];
 
     const games = [
         { title: "Tic Tac Toe", link: "https://rishikesh-side-project.vercel.app/Games/Tic%20Tac%20Toe/index.html", img: shot9 },
@@ -70,11 +33,12 @@ const Projects = () => {
         <section id="projects" className="projects-section">
             <AnimatePresence>
                 {isClonesModalOpen && (
-                    <WebClonesModal
-                        isOpen={isClonesModalOpen}
-                        onClose={() => setIsClonesModalOpen(false)}
-                        clones={webClones}
-                    />
+                    <Suspense fallback={null}>
+                        <WebClonesModal
+                            isOpen={isClonesModalOpen}
+                            onClose={() => setIsClonesModalOpen(false)}
+                        />
+                    </Suspense>
                 )}
             </AnimatePresence>
 
@@ -124,7 +88,7 @@ const Projects = () => {
                                 </div>
                             </div>
                             <div className="project-hero-image">
-                                <img src={p.img} alt={p.title} />
+                                <img src={p.img} alt={p.title} loading="lazy" decoding="async" />
                                 <div className="hero-image-overlay"></div>
                                         <span className="hero-image-tag">Computer Vision + LLM</span>
                                     </div>
@@ -148,7 +112,7 @@ const Projects = () => {
                         >
                             <div className="project-card-image">
                                 {p.img ? (
-                                    <img src={p.img} alt={p.title} />
+                                    <img src={p.img} alt={p.title} loading="lazy" decoding="async" />
                                 ) : (
                                     <div style={{
                                         width: '100%',
@@ -208,7 +172,7 @@ const Projects = () => {
                         >
                             <div className="project-card-image">
                                 {p.img ? (
-                                    <img src={p.img} alt={p.title} />
+                                    <img src={p.img} alt={p.title} loading="lazy" decoding="async" />
                                 ) : (
                                     <div style={{
                                         width: '100%',
@@ -267,7 +231,7 @@ const Projects = () => {
                             style={{ '--card-accent': p.accent }}
                         >
                             <div className="project-card-image">
-                                <img src={p.img} alt={p.title} />
+                                <img src={p.img} alt={p.title} loading="lazy" decoding="async" />
                                 <div className="card-image-overlay"></div>
                                 <FaShieldAlt className="card-type-icon" style={{ color: p.accent }} />
                             </div>
@@ -311,7 +275,7 @@ const Projects = () => {
                             style={{ '--card-accent': p.accent }}
                         >
                             <div className="project-card-image">
-                                <img src={p.img} alt={p.title} />
+                                <img src={p.img} alt={p.title} loading="lazy" decoding="async" />
                                 <div className="card-image-overlay"></div>
                                 <FaBrain className="card-type-icon" style={{ color: p.accent }} />
                             </div>
@@ -355,7 +319,7 @@ const Projects = () => {
                             style={{ '--card-accent': p.accent }}
                         >
                             <div className="project-card-image">
-                                <img src={p.img} alt={p.title} />
+                                <img src={p.img} alt={p.title} loading="lazy" decoding="async" />
                                 <div className="card-image-overlay"></div>
                                 <FaFilm className="card-type-icon" style={{ color: p.accent }} />
                             </div>
@@ -427,7 +391,7 @@ const Projects = () => {
                                 transition={{ duration: 0.3, delay: index * 0.05 }}
                                 whileHover={{ y: -3, borderColor: 'var(--secondary)' }}
                             >
-                                <img src={game.img} alt={game.title} />
+                                <img src={game.img} alt={game.title} loading="lazy" decoding="async" />
                                 <span>{game.title}</span>
                             </motion.a>
                         ))}

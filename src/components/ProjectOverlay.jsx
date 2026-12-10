@@ -11,8 +11,6 @@ const ProjectOverlay = () => {
     // Find the project. If not found, project is undefined.
     const project = featuredProjects.find(p => p.id === id);
 
-    console.log("ProjectOverlay Render -> ID:", id, "Matched Project Object:", project);
-
     // Prevent body scroll when overlay is open.
     useEffect(() => {
         if (project) {
@@ -211,7 +209,7 @@ const ProjectOverlay = () => {
                         {/* Image Showcase */}
                         <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.1)' }}>
                             {project.img ? (
-                                <img src={project.img} alt={project.title} style={{ width: '100%', height: 'auto', display: 'block' }} />
+                                <img src={project.img} alt={project.title} decoding="async" style={{ width: '100%', height: 'auto', display: 'block' }} />
                             ) : (
                                 <div style={{
                                     width: '100%',

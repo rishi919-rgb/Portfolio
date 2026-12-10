@@ -91,7 +91,6 @@ body {
   background-image:
     radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.08), transparent 25%),
     radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.08), transparent 25%);
-  background-attachment: fixed;
 }
 
 * {
@@ -142,14 +141,14 @@ body {
 /* --- ENHANCED GLASS CARD --- */
 .glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--glass-border);
   border-top: 1px solid var(--glass-highlight);
   /* Highlight top edge for 3D feel */
   border-radius: 20px;
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.25s ease, border-color 0.25s ease;
   position: relative;
   overflow: hidden;
 }
@@ -257,6 +256,16 @@ h4 {
 
   .mobile-nav-toggle {
     display: flex !important;
+  }
+
+  /* Disable costly backdrop-filter blur on mobile cards for smooth 60fps scrolling */
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .glass-card::before {
+    display: none;
   }
 }
 

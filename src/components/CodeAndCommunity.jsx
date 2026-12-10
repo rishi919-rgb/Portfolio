@@ -35,7 +35,7 @@ const CodeAndCommunity = () => {
                         style={{ padding: '0', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
                     >
                         <div style={{ padding: '1.5rem', borderBottom: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png" alt="LeetCode" style={{ width: '24px', opacity: 0.8 }} />
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/LeetCode_logo_black.png" alt="LeetCode" loading="lazy" decoding="async" style={{ width: '24px', opacity: 0.8 }} />
                             <h3 style={{ fontSize: '1.2rem', margin: 0, color: 'var(--text-main)' }}>LeetCode</h3>
                         </div>
                         <div style={{ padding: '2rem', display: 'flex', justifyContent: 'center', alignItems: 'center', flexGrow: 1, background: 'var(--glass-bg)' }}>
@@ -43,6 +43,8 @@ const CodeAndCommunity = () => {
                             <img
                                 src="https://leetcard.jacoblin.cool/rishi919?theme=dark&font=Inter&ext=heatmap"
                                 alt="LeetCode Stats"
+                                loading="lazy"
+                                decoding="async"
                                 style={{ width: '100%', maxWidth: '500px', borderRadius: '10px' }}
                             />
                         </div>

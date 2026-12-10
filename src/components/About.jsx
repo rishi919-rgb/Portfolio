@@ -24,6 +24,7 @@ const About = () => {
                             src="https://res.cloudinary.com/dpkugdw9y/image/upload/v1770272999/new_ybxph5.jpg"
                             alt="Rishikesh Singh — Full Stack and AI Developer"
                             loading="lazy"
+                            decoding="async"
                             style={{
                                 width: '100%',
                                 borderRadius: '16px',

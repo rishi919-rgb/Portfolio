@@ -56,39 +56,36 @@ const Navbar = () => {
     });
 
     useEffect(() => {
+        let rafId = null;
+
         const handleScroll = () => {
-            if (window.scrollY > 20) setScrolled(true);
-            else setScrolled(false);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+            if (rafId !== null) return;
+            rafId = window.requestAnimationFrame(() => {
+                rafId = null;
+                const y = window.scrollY;
+                const nextScrolled = y > 20;
+                setScrolled(prev => (prev === nextScrolled ? prev : nextScrolled));
 
-    useEffect(() => {
-        const updateActiveSection = () => {
-            const scrollPosition = window.scrollY + 140;
-            let currentSection = 'hero';
-
-            navLinks.forEach(link => {
-                const element = document.getElementById(link.id);
-                if (!element) return;
-
-                const sectionTop = element.offsetTop;
-                if (scrollPosition >= sectionTop) {
-                    currentSection = link.id;
+                const scrollPosition = y + 140;
+                let currentSection = 'hero';
+                for (let i = 0; i < navLinks.length; i++) {
+                    const element = document.getElementById(navLinks[i].id);
+                    if (element && scrollPosition >= element.offsetTop) {
+                        currentSection = navLinks[i].id;
+                    }
                 }
+                setActiveSection(prev => (prev === currentSection ? prev : currentSection));
             });
-
-            setActiveSection(currentSection);
         };
 
-        updateActiveSection();
-        window.addEventListener('scroll', updateActiveSection, { passive: true });
-        window.addEventListener('resize', updateActiveSection);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('resize', handleScroll, { passive: true });
 
         return () => {
-            window.removeEventListener('scroll', updateActiveSection);
-            window.removeEventListener('resize', updateActiveSection);
+            if (rafId !== null) window.cancelAnimationFrame(rafId);
+            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener('resize', handleScroll);
         };
     }, []);
 
@@ -112,7 +109,8 @@ const Navbar = () => {
                     boxShadow: '0 0 8px rgba(96, 165, 250, 0.5)',
                     transformOrigin: '0% 50%',
                     zIndex: 2000,
-                    scaleX: scaleX
+                    scaleX: scaleX,
+                    willChange: 'transform'
                 }}
             />
 
