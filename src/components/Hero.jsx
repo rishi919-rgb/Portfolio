@@ -129,7 +129,7 @@ const Hero = () => {
                         maxWidth: '560px',
                         marginBottom: '2rem',
                     }}>
-                        Welcome to the official developer portfolio of <strong>Rishikesh Singh</strong> (Rishikesh) — building responsive React frontends, scalable Node.js &amp; Python backends, and production AI systems.
+                        Software engineer building full-stack and AI systems with React, Node.js, TypeScript, and Python. Official <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>FOSSASIA</strong> member and open-source contributor to <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>Apache</strong> (Cordova, Kvrocks) and <strong style={{ color: 'var(--text-main)', fontWeight: 600 }}>AOSSIE</strong>, alongside ICETAI&nbsp;2026–accepted research.
                     </p>
 
                     <div className="hero-actions">
