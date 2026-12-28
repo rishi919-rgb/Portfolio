@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { FaGithub, FaYoutube, FaFileAlt } from 'react-icons/fa';
 import { SiLeetcode } from 'react-icons/si';
 import { TypeAnimation } from 'react-type-animation';
-import landingPhoto from '../assets/Images/landing_photo.png';
+import landingPhoto from '../assets/Images/landing_photo.jpeg';
 
 
 const Hero = () => {
@@ -208,8 +208,7 @@ const Hero = () => {
                                 width: '100%',
                                 height: '100%',
                                 objectFit: 'cover',
-                                objectPosition: 'center 20%',
-                                transform: 'scale(1.1)'
+                                objectPosition: 'center 18%'
                             }}
                         />
                     </div>
